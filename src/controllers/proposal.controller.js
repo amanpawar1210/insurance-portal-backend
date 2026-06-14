@@ -1,0 +1,10 @@
+const s=require('../services/proposal.service');
+const getProposals=async(req,res,next)=>{ try{ const r=await s.getProposals(req.query,req.user._id); res.json({ success:true,data:r }); }catch(e){next(e);} };
+const getProposal=async(req,res,next)=>{ try{ const p=await s.getProposalById(req.params.id,req.user._id); res.json({ success:true,data:{ proposal:p } }); }catch(e){next(e);} };
+const createProposal=async(req,res,next)=>{ try{ const p=await s.createProposal(req.body,req.user._id); res.status(201).json({ success:true,message:'Proposal created.',data:{ proposal:p } }); }catch(e){next(e);} };
+const updateProposal=async(req,res,next)=>{ try{ const p=await s.updateProposal(req.params.id,req.body,req.user._id); res.json({ success:true,data:{ proposal:p } }); }catch(e){next(e);} };
+const reviewProposal=async(req,res,next)=>{ try{ const p=await s.reviewProposal(req.params.id,req.body.action,req.body.reviewNotes,req.body.rejectionReason,req.user._id); res.json({ success:true,data:{ proposal:p } }); }catch(e){next(e);} };
+const convertToPolicy=async(req,res,next)=>{ try{ const r=await s.convertToPolicy(req.params.id,req.user._id); res.json({ success:true,message:'Converted to policy.',data:r }); }catch(e){next(e);} };
+const deleteProposal=async(req,res,next)=>{ try{ await s.deleteProposal(req.params.id,req.user._id); res.json({ success:true,message:'Proposal deleted.' }); }catch(e){next(e);} };
+const getStats=async(req,res,next)=>{ try{ const st=await s.getStats(req.user._id); res.json({ success:true,data:{ stats:st } }); }catch(e){next(e);} };
+module.exports={ getProposals,getProposal,createProposal,updateProposal,reviewProposal,convertToPolicy,deleteProposal,getStats };

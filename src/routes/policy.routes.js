@@ -1,0 +1,14 @@
+const r=require('express').Router();
+const c=require('../controllers/policy.controller');
+const {protect}=require('../middlewares/auth.middleware');
+const v=require('../middlewares/validate.middleware');
+const {createPolicySchema,updatePolicySchema}=require('../validators/policy.validator');
+r.use(protect);
+r.get('/stats',c.getStats);
+r.get('/',c.getPolicies);
+r.get('/:id',c.getPolicy);
+r.post('/',v(createPolicySchema),c.createPolicy);
+r.put('/:id',v(updatePolicySchema),c.updatePolicy);
+r.patch('/:id/status',c.updateStatus);
+r.delete('/:id',c.deletePolicy);
+module.exports=r;

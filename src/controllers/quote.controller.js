@@ -1,0 +1,10 @@
+const s=require('../services/quote.service');
+const getQuotes=async(req,res,next)=>{ try{ const r=await s.getQuotes(req.query,req.user._id); res.json({ success:true,data:r }); }catch(e){next(e);} };
+const getQuote=async(req,res,next)=>{ try{ const q=await s.getQuoteById(req.params.id,req.user._id); res.json({ success:true,data:{ quote:q } }); }catch(e){next(e);} };
+const createQuote=async(req,res,next)=>{ try{ const q=await s.createQuote(req.body,req.user._id); res.status(201).json({ success:true,message:'Quote created.',data:{ quote:q } }); }catch(e){next(e);} };
+const updateQuote=async(req,res,next)=>{ try{ const q=await s.updateQuote(req.params.id,req.body,req.user._id); res.json({ success:true,message:'Quote updated.',data:{ quote:q } }); }catch(e){next(e);} };
+const updateStatus=async(req,res,next)=>{ try{ const q=await s.updateQuoteStatus(req.params.id,req.body.status,req.body.note,req.user._id); res.json({ success:true,data:{ quote:q } }); }catch(e){next(e);} };
+const deleteQuote=async(req,res,next)=>{ try{ await s.deleteQuote(req.params.id,req.user._id); res.json({ success:true,message:'Quote deleted.' }); }catch(e){next(e);} };
+const convert=async(req,res,next)=>{ try{ const r=await s.convertToProposal(req.params.id,req.user._id); res.json({ success:true,message:'Converted to proposal.',data:r }); }catch(e){next(e);} };
+const getStats=async(req,res,next)=>{ try{ const st=await s.getStats(req.user._id); res.json({ success:true,data:{ stats:st } }); }catch(e){next(e);} };
+module.exports={ getQuotes,getQuote,createQuote,updateQuote,updateStatus,deleteQuote,convert,getStats };

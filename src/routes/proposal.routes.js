@@ -1,0 +1,15 @@
+const r=require('express').Router();
+const c=require('../controllers/proposal.controller');
+const {protect}=require('../middlewares/auth.middleware');
+const v=require('../middlewares/validate.middleware');
+const {createProposalSchema,updateProposalSchema}=require('../validators/proposal.validator');
+r.use(protect);
+r.get('/stats',c.getStats);
+r.get('/',c.getProposals);
+r.get('/:id',c.getProposal);
+r.post('/',v(createProposalSchema),c.createProposal);
+r.put('/:id',v(updateProposalSchema),c.updateProposal);
+r.patch('/:id/review',c.reviewProposal);
+r.post('/:id/convert',c.convertToPolicy);
+r.delete('/:id',c.deleteProposal);
+module.exports=r;

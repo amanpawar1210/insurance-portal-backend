@@ -1,0 +1,12 @@
+const r=require('express').Router();
+const c=require('../controllers/admin.controller');
+const {protect}=require('../middlewares/auth.middleware');
+const {requireAdmin}=require('../middlewares/admin.middleware');
+r.use(protect,requireAdmin);
+r.get('/stats',c.getStats);
+r.get('/users',c.getUsers);
+r.get('/users/:id',c.getUser);
+r.post('/users',c.createUser);
+r.delete('/users/:id',c.deleteUser);
+r.patch('/users/:id/role',c.updateRole);
+module.exports=r;

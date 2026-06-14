@@ -1,0 +1,15 @@
+const r=require('express').Router();
+const c=require('../controllers/quote.controller');
+const {protect}=require('../middlewares/auth.middleware');
+const v=require('../middlewares/validate.middleware');
+const {createQuoteSchema,updateQuoteSchema}=require('../validators/quote.validator');
+r.use(protect);
+r.get('/stats',c.getStats);
+r.get('/',c.getQuotes);
+r.get('/:id',c.getQuote);
+r.post('/',v(createQuoteSchema),c.createQuote);
+r.put('/:id',v(updateQuoteSchema),c.updateQuote);
+r.patch('/:id/status',c.updateStatus);
+r.post('/:id/convert',c.convert);
+r.delete('/:id',c.deleteQuote);
+module.exports=r;
